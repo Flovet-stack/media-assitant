@@ -1,0 +1,65 @@
+/* Reusable building blocks for post templates */
+
+/* Pill (Swipe, links, tags) */
+.pill {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 28px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--card);
+  font-size: 24px; font-weight: 500;
+}
+.pill svg { width: 24px; height: 24px; stroke: var(--ink); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Monogram tile — stands in for a logo */
+.tile {
+  width: 76px; height: 76px; border-radius: 20px; flex: none;
+  background: var(--ink); color: #fff;
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 600; font-size: 34px; letter-spacing: -0.03em;
+}
+.tile.lg { width: 148px; height: 148px; border-radius: 36px; font-size: 64px; }
+.tile.light { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+.tile.mid { background: var(--ink-2); }
+
+/* Real logo image in a tile shape */
+img.logo { width: 76px; height: 76px; border-radius: 20px; object-fit: cover; flex: none; display: block;
+  box-shadow: 0 0 0 1.5px var(--line); }
+img.logo.lg { width: 148px; height: 148px; border-radius: 36px; }
+img.logo.round { border-radius: 50%; }
+
+/* White card */
+.card {
+  background: var(--card); border: 1.5px solid rgba(29,29,31,.06);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.05);
+}
+
+/* Arrow list rows */
+.arrow-list { display: flex; flex-direction: column; gap: 30px; }
+.arrow-row { display: grid; grid-template-columns: 300px 90px 76px 1fr; padding-left: 40px; align-items: center; gap: 24px; font-size: var(--text-m); font-weight: 500; }
+.arrow-row .arrow { width: 44px; height: 44px; stroke: var(--ink); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.arrow-row .name { font-weight: 600; }
+
+/* Grid of tiles with captions */
+.tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px 40px; justify-items: center; }
+.tile-grid figure { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.tile-grid figcaption { font-size: var(--text-m); font-weight: 500; text-align: center; }
+.tile-grid figcaption small { display: block; font-size: 20px; color: var(--ink-3); font-weight: 400; margin-top: 6px; }
+
+/* Stacked rows */
+.rows { display: flex; flex-direction: column; gap: 18px; }
+.row { display: flex; align-items: center; gap: 28px; padding: 22px 32px; }
+.row b { font-size: 26px; font-weight: 600; display: block; }
+.row span { font-size: 20px; color: var(--ink-3); }
+.row .meta { flex: 1; }
+
+/* Reaction chip for polls */
+.react {
+  width: 84px; height: 84px; border-radius: 50%; background: #fff; flex: none;
+  display: grid; place-items: center; font-size: 40px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+}
+
+.react img { width: 46px; height: 46px; object-fit: contain; }
+
+/* Big centred headline for polls */
+.title.sans-xl { font-size: var(--display-xl); margin-top: 72px; }

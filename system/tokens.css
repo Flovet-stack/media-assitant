@@ -1,0 +1,33 @@
+/* Flovet Asong — LinkedIn graphics design tokens
+   Neutrals follow Apple's HIG-style greys (#1d1d1f / #6e6e73 / #f5f5f7). */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Canvas: LinkedIn 4:5 portrait */
+  --canvas-w: 1080px;
+  --canvas-h: 1350px;
+
+  /* Colour */
+  --paper: #f1f1f0;          /* fallback; real bg is assets/background-noise.jpg */
+  --ink: #1d1d1f;            /* primary charcoal */
+  --ink-2: #6e6e73;          /* secondary grey (headline second line) */
+  --ink-3: #86868b;          /* tertiary / meta text */
+  --line: rgba(29, 29, 31, 0.14);
+  --card: rgba(255, 255, 255, 0.72);
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "SF Pro Display", -apple-system, system-ui, sans-serif;
+  --font-text: "Inter", "SF Pro Text", -apple-system, system-ui, sans-serif;
+  --display-xl: 120px;
+  --display-l: 88px;
+  --text-l: 40px;
+  --text-m: 28px;
+  --text-s: 22px;
+
+  /* Space & shape */
+  --frame-inset: 22px;
+  --pad: 88px;               /* inset of main content */
+  --edge-pad: 36px;          /* inset of header/footer from the frame */
+  --radius-frame: 40px;
+  --radius-card: 24px;
+}

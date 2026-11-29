@@ -1,0 +1,42 @@
+# Ideas
+
+One idea per line. Claude and the dashboard both edit this file.
+
+- [Which is better? · 06-poll-stacked] Button loading state: spinner replaces the label / spinner + "Saving…" / button disabled with no feedback. Ends with why layout shift on the button matters.
+- [Which is better? · 06-poll-stacked] Picking a date: three dropdowns / native date input / calendar popover. Everyone has an opinion; answer depends on the date (birthday vs booking).
+- [Which is better? · 07-poll-side] Empty state: illustration + button vs one plain sentence + button. Contrarian follow-up: illustrations often slow people down.
+- [Infographic · icon-evolution] Things you no longer need JavaScript for: dropdowns (popover API), tooltips (anchor positioning), page transitions (View Transitions), parent styling (:has), scroll effects (scroll-driven animations). Old way → new way. (verify Baseline support for each before drafting)
+- [Infographic · 04-stacked-rows] CSS units for designers: px, rem, em, %, vw, dvh, ch. What each is for, in one line. Ends with "why your 100vh hero breaks on phones".
+- [Carousel · 02-arrow-list] From Figma to production, one tool per job: tokens → Tokens Studio, handoff → Dev Mode, component docs → Storybook, visual tests → Chromatic, accessibility → axe DevTools, motion → Motion. (check each is still current and free tier before drafting)
+- [Carousel · 03-icon-grid] Motion libraries for people who build, not just design: Motion, GSAP, Rive, Lottie, AutoAnimate, React Spring. One line each on when to pick it. (verify GSAP licence and current versions)
+- [Carousel · 05-spotlight] UI inspiration libraries that aren't Dribbble, one per slide with a screenshot: Page Flows, Refero, Godly, Land-book, Screenlane. (visit each, confirm live and free tier)
+- [UI teardown · Video] Awwwards Sites of the Day from November (e.g. Night Drive Racing Game, Grids, DeepBook): record the one interaction that makes each special and explain how it's likely built. (Claude can record GIFs with the Chrome extension, or Flovet records MP4; credit each studio)
+- [UI teardown · Video] Why does this feel good? One micro-interaction slowed down: a popover that grows from its button vs from its centre, and a button that presses in. Side-by-side recording, built as a small demo.
+- [Carousel · 05-spotlight] 5 tiny UI details from sites I study (focus rings, empty states, loading skeletons, copy on error messages, keyboard shortcuts hints). Screenshot + why it works. (pick and visit sites first)
+- [Industry news] Framer added AI agents that work on the canvas and connect to Claude Code and Codex (Product Hunt, Nov 1 2026). What changes for designers who ship sites themselves. (check Framer's own changelog before posting)
+- [AI-built tools · Roundup] Things people built with AI coding tools that actually impressed me, e.g. Pieter Levels' browser flight sim (fly.pieter.com). Revenue claims are self-reported: say so. (needs: try each one first, pick from vibecodedapps.dev)
+- [Infographic · icon-evolution] UI patterns that aged badly, and what replaced them: hero carousels, hamburger menus on desktop, "Learn more" buttons, placeholder-as-label inputs. Observation, not a rule; invites pushback.
+- [Contrarian · Thought leadership] Vibe coding won't kill the design engineer. It creates more need for people who can read what the AI shipped. Answer to the "the role is disappearing" takes, from building Grid Auditor with agents.
+- [Case study] I built an open-source dev tool in 18 days with AI agents: 62 commits, 22 logged decisions, 12 specs. What the agents did well, and the 3 things I could never hand off. Carousel.
+- [Contrarian] "Pixel-perfect" is the wrong goal. The real gap is between the grid in Figma and the grid the browser actually rendered, and most teams never look at it. Show expected vs rendered side by side.
+- [Poll] Who owns the spacing bug? Designer / Developer / The design system / Nobody, that's the problem. Follow up with a post on the results.
+- [Story] Why I deleted every line of code on day 1 and rebuilt from scratch. When restarting beats refactoring, and the one rule that made it safe (decision 0001).
+- [Infographic] Figma layout grid → CSS cheat sheet: Stretch, Left, Center and Right alignment, gutter, margin, offset, mapped to the CSS that reproduces each. Carousel.
+- [Case study · Intriguing] The bug Figma users never see: Figma snaps grid edges to whole pixels, browsers don't. Why your 12 columns drift by 1px, with zoomed visuals (decision 0006; verify the numbers before drafting).
+- [Contrarian] shadcn/ui made every SaaS dashboard look the same. Defaults are where you start, not your brand. Before and after from my own dashboard.
+- [Thought leadership] Handoff isn't dead, it moved. With AI, the spec is the prompt plus a decision log, and most teams write neither. My spec template (goal, user lens, acceptance criteria, out of scope).
+- [How-to] How I write a spec an AI coding agent can build from without guessing. Step by step, with a real spec from Grid Auditor.
+- [Question] What's one thing in your Figma file that never survives to production? Collect answers for a follow-up roundup.
+- [Thought leadership] Designers don't need to code. They need to read code: the box model, flex vs grid, and tokens. The 5 concepts that cover most handoff fights.
+- [Behind the scenes · Intriguing] I renamed my project to take "Figma" out of the name before launch. What I learned about naming an open-source tool that sits on top of someone else's brand.
+- [Update] Grid Auditor 0.1.0 is out: what works today (expected grid, rendered grid, compare, inspector), what's next (rulers, guides), and a call for 5 testers.
+- [Video] 60-second screen recording: turning on expected vs rendered on a real site and finding a misalignment in under a minute. (needs: Flovet records it)
+- [Case study] I built my own content calendar in an afternoon instead of paying for a scheduler. What I left out on purpose, and why "no database" was the right call.
+- [Contrarian] Your design system doesn't need more components. It needs fewer undocumented decisions. Why I log every decision, even small ones.
+- [Poll] Do you still hand off designs, or do you ship the UI yourself now? Hand off / Ship it myself / Both, depends / AI does the first pass.
+- [How-to] Check a page against its Figma grid in 2 minutes, without a plugin. Walkthrough with screenshots.
+- [Industry news] AI "design to code" tools at the end of 2026: what I actually tested and where each one broke. (needs: test 3 tools first; no secondhand reviews)
+- [AMA] Ask me anything about building dev tools with AI agents. Post the week after the 18-day case study, while it's fresh.
+- [Personal story] How I became a design engineer: the moment I stopped choosing between design and code. (needs: Flovet's real story and dates)
+- [Personal story] The first time a developer told me my design was "impossible", and what I'd say to them now. (needs: Flovet's real story)
+- [Event] An event I'm attending or speaking at, and the one question I want answered there. (needs: a real event and date from Flovet)
