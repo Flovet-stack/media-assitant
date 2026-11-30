@@ -4,7 +4,7 @@ platforms:
   linkedin:
     date: '2026-11-30'
     time: '15:00'
-    status: approved
+    status: draft
     url: ''
     impressions: 0
     reactions: 0
@@ -28,24 +28,31 @@ platforms:
 ---
 # Social copy: Figma Auto Layout → CSS Flexbox cheat sheet
 
-Angle: for designers and front-end devs who pass Figma files back and forth. They get a one-page translation, plus the one bug almost everyone hits (Fill + long text).
+Angle: for designers and front-end devs who pass Figma files back and forth. They get a one-page translation, plus the one bug almost everyone hits (Fill + long text). Goal: saves and follows.
 Pillar: Design ↔ code. Format: infographic carousel.
 
 ## LinkedIn
-
 Attach: 2026-11-30-auto-layout-to-flexbox.pdf (document post, title: "Figma Auto Layout → CSS Flexbox")
 
-Auto Layout is Flexbox with friendlier names.
+Designers and developers use different words for the same layout.
 
-Once you see the mapping, handoff conversations get a lot shorter. Hug, Fill, Spacing, Wrap: every setting in that panel has a CSS twin.
+In Figma you say Hug, Fill and Spacing.
 
-I put the whole translation on one page, so designers know what they're asking for and developers know what to type.
+In CSS you write fit-content, flex: 1 and gap.
 
-The slide most people skip is the last one. "Fill container" on a row of cards looks perfect in Figma, then a long title breaks the layout in the browser. The fix is one line: min-width: 0.
+Same result, two languages. That's why so many handoffs turn into back-and-forth.
 
-Save it for your next handoff.
+So I made a one-page translation. Every Auto Layout setting next to the CSS that does the same job.
 
-Which Auto Layout setting causes the most back-and-forth on your team?
+Don't skip the last slide.
+
+A row of cards set to "Fill container" looks perfect in Figma. Then a long title breaks it in the browser.
+
+The fix is one line: min-width: 0.
+
+Learn the translation once, and handoff gets a lot shorter.
+
+Save this for your next handoff, and follow me for more Figma-to-code tips.
 
 #Figma #CSS #FrontendDevelopment
 
@@ -98,6 +105,8 @@ Which setting causes the most arguments on your team?
 #Figma
 
 ## Graphics plan
+Screens (captured 2026-11-29): screens/01-figma-help-resizing.png, 02-mdn-min-width.png, 03-csswg-flex-min-size.png.
+Flovet to capture: a short screen recording in Figma of a row of cards set to Fill container, then a long title pasted in; and the same row in the browser overflowing, then fixed with min-width: 0. Also a crop of the Auto Layout panel (Hug / Fill / Fixed dropdown open) for slide 2.
 Template: 01-cover, 04-stacked-rows (×3), 08-cta. 1080×1350.
 1. Cover: "Figma Auto Layout → CSS Flexbox". Subtitle: "The same layout, two vocabularies."
 2. Sizing: Hug contents → width: fit-content · Fill container → flex: 1 (main axis) / align-self: stretch (cross axis) · Fixed → width: 240px; flex-shrink: 0

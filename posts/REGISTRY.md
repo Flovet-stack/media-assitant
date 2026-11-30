@@ -26,10 +26,11 @@ Facts checked on 2026-11-28 against each project's GitHub repo or README.
 - **Remix Icon:** 3,200+ icons (Remix-Design/RemixIcon README)
 
 ### 2026-11-30-auto-layout-to-flexbox
-- Hug / Fill / Fixed behaviour: Figma Help Center, auto layout resizing (help.figma.com/hc/articles/31289464393751), checked 2026-11-29.
-- Flex items default to min-width: auto, so they won't shrink below their content: CSS Flexbox spec / MDN "min-width". Re-check before posting.
+- Hug / Fill / Fixed behaviour: Figma Help Center, "Guide to auto layout" resizing table (help.figma.com/hc/articles/360040451373), checked 2026-11-29. Screenshot: screens/01-figma-help-resizing.png.
+- Flex items default to min-width: auto, so they won't shrink below their content: MDN "min-width" and CSS Flexbox spec §4.5 "Automatic Minimum Size of Flex Items", checked 2026-11-29. Screenshots: screens/02, 03.
 
 ### 2026-12-01-toast-vs-inline-error
 - Show errors close to their source: NN/g "Error-message guidelines" (nngroup.com/articles/error-message-guidelines/).
 - Toasts for system messages not tied to a UI section: Carbon notification usage (carbondesignsystem.com/components/notification/usage/).
-- Toasts for short, non-critical messages: Shopify app design guidelines, alerts (shopify.dev/docs/apps/design/user-experience/alerts).
+- Toasts for short, non-critical messages: Shopify app design guidelines, alerts (shopify.dev/docs/apps/design/user-experience/alerts): "Use toasts for only short messages that confirm an action."
+- Carbon: toasts "disappear after a few seconds" (same Carbon page). All three checked 2026-11-29; screenshots in screens/.

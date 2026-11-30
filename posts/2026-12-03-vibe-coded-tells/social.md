@@ -8,29 +8,38 @@ platforms:
 ---
 # Social copy: You can spot a vibe-coded app in 3 seconds
 
-Angle: devs and designers shipping with AI tools whose apps all look alike. Contrarian, drives replies (people defend defaults or share their own tells), and each tell comes with a fix so it isn't just a dunk.
+Angle: devs and designers shipping with AI tools whose apps all look alike. Contrarian, drives replies (people defend defaults or share their own tells), and each tell comes with a fix so it isn't just a dunk. Goal: comments (people name the tell they notice).
 Pillar: Craft / Design ↔ code. Format: contrarian carousel.
 
 ## LinkedIn
 Attach: 2026-12-03-vibe-coded-tells.pdf (document post, title: "4 tells of a vibe-coded app")
 
-You can spot a vibe-coded app in about 3 seconds.
+You can spot an app built with AI in about 3 seconds.
 
-Same rounded cards. Same purple gradient. Same font at the same weight. Same centred hero with three feature boxes.
+Same rounded cards.
 
-It's not that AI tools make bad UI. They make the average UI, because the defaults are the average.
+Same purple gradient.
 
-I'm not above this. Earlier this week my own dashboard rendered in Times New Roman, because a font setting pointed at itself and nobody looked.
+Same font at the same weight.
 
-The fix is rarely a redesign. Four small decisions get you out of the template look:
-1. A typeface with some character, in two weights
-2. Your own radius and shadow values instead of the library's
-3. One brand colour instead of a gradient
-4. A real product screenshot where the three boxes were
+Same big centred heading with three boxes under it.
 
-Each one takes minutes. The carousel shows the before and after.
+AI tools don't make bad designs. They make average ones, because they start from the most common choices.
 
-What's the tell you notice first?
+I'm guilty too. This week my own dashboard showed up in Times New Roman, because one font setting pointed at itself and I didn't check.
+
+The good news: you don't need a redesign. Four small changes get you out of the template look:
+
+1. Pick a font with some character, and use two weights
+2. Choose your own corner radius and shadows
+3. Use one brand colour instead of a gradient
+4. Show a real screenshot of your product instead of three boxes
+
+Each one takes minutes. The slides show the before and after.
+
+Defaults make you look like everyone else. A few choices of your own fix that.
+
+Which of the 4 tells do you notice first? Tell me the number in the comments.
 
 #UIDesign #FrontendDevelopment #AI
 
@@ -79,6 +88,8 @@ What's the first tell you notice?
 #WebDesign
 
 ## Graphics plan
+Screens: none. The post mentions no website, and real apps must not be shown.
+Flovet to capture: nothing needed.
 Templates: 01-cover, 04-stacked-rows (tells), 04-stacked-rows (fixes), icon-evolution style before → after, 08-cta.
 Build the before/after as a small mock landing page (generic product, no real brand), styled twice. Don't name or screenshot real companies' apps.
 Facts: none to source beyond the personal anecdote (true: the dashboard's --font-sans pointed at itself, 2026-11-29).
