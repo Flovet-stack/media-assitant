@@ -72,7 +72,7 @@ export function CalendarView({ entries }: { entries: Entry[] }) {
       </header>
 
       {/* Equal 7 columns that never resize with their content. */}
-      <div className={cn("overflow-hidden rounded-xl border bg-card", view === "week" && "hidden md:block")}>
+      <div className={cn("overflow-hidden border-y", view === "week" && "hidden md:block")}>
         <div className="grid grid-cols-7 border-b bg-muted/40 text-xs font-medium text-muted-foreground">
           {WEEKDAYS.map((w, i) => (
             <div key={w} className="px-2 py-2 sm:px-3">
@@ -114,7 +114,7 @@ export function CalendarView({ entries }: { entries: Entry[] }) {
       </div>
       {/* Phones: week as an agenda list, one day per row. */}
       {view === "week" && (
-        <ol className="flex flex-col divide-y rounded-xl border bg-card md:hidden">
+        <ol className="flex flex-col divide-y border-y md:hidden">
           {days.map((d) => {
             const key = iso(d);
             const items = byDay.get(key) ?? [];

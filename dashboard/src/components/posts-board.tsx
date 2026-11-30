@@ -136,7 +136,7 @@ export function PostsBoard({ entries, filters, onOpen, onSeeAllPosted }: { entri
 
   return (
     <div className={cn("flex flex-col gap-4 transition-opacity", pending && "opacity-70")}>
-      <div className="overflow-x-auto pb-2">
+      <div className="-mx-2 overflow-x-auto px-2 pb-2">
         {filters.group && filters.platform === "all" ? (
           <div className="flex flex-col gap-5">
             {PLATFORM_ORDER.map((p) => (
