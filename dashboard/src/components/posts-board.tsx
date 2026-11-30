@@ -110,7 +110,7 @@ export function PostsBoard({ entries, filters, onOpen, onSeeAllPosted }: { entri
               className={cn("flex min-w-0 flex-col rounded-xl border bg-muted/30 transition-colors", over === zone && "border-foreground/30 bg-muted")}
             >
               <header className="flex items-center justify-between px-3 pt-2.5 pb-1.5">
-                <StatusLabel status={s} className="text-foreground" />
+                <StatusLabel status={s} className="text-sm" />
                 <span className="text-xs text-muted-foreground tabular-nums">{col.length}</span>
               </header>
               <ul className={cn("flex flex-1 flex-col gap-2 p-2 pt-1", scroll && "max-h-[calc(100dvh-17rem)] min-h-40 overflow-y-auto overscroll-contain")}>

@@ -1,8 +1,8 @@
 "use client";
 import { useState, useTransition } from "react";
-import { CalendarDays, Check, ChevronDown, Copy, FolderOpen, Images, Link2Off, ListChecks, Paperclip, Undo2 } from "lucide-react";
+import { CalendarDays, Check, ChevronDown, Lightbulb, Copy, FolderOpen, Images, Link2Off, ListChecks, Paperclip, Undo2 } from "lucide-react";
 import type { Entry, Status } from "@/lib/posts";
-import { openPdfInFolder, savePost, savePosts } from "@/app/actions";
+import { openPdfInFolder, reuseAsIdea, savePost, savePosts } from "@/app/actions";
 import { charCount, extraSections, joinPost, postBody, splitPost, fmt, fromIso, iso, LIMIT, PLATFORM_LABEL, PLATFORM_ORDER, STATUS_LABEL, STATUSES } from "@/lib/ui";
 import { PlatformIcon, StatusIcon } from "@/components/status";
 import { Button } from "@/components/ui/button";
@@ -40,6 +40,7 @@ function EditorBody({ entry: e, siblings, onOpen }: { entry: Entry; siblings: En
   const [dateOpen, setDateOpen] = useState(false);
   // A status that needs a date waits here until one is picked.
   const [waiting, setWaiting] = useState<Status | null>(null);
+  const [reused, setReused] = useState(false);
 
   const save = (patch: Partial<Entry> = {}) => {
     const n = { ...d, ...patch };
@@ -219,7 +220,13 @@ function EditorBody({ entry: e, siblings, onOpen }: { entry: Entry; siblings: En
 
         {d.status === "posted" && (
           <section className="space-y-3">
-            <h3 className="text-sm font-medium">Performance</h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-medium">Performance</h3>
+              <Button variant="outline" size="sm" disabled={reused} onClick={() => start(async () => { await reuseAsIdea(e.folder, e.title); setReused(true); })}>
+                {reused ? <Check className="size-4" aria-hidden /> : <Lightbulb className="size-4" aria-hidden />}
+                {reused ? "Added to ideas" : "Reuse as idea"}
+              </Button>
+            </div>
             <label className="block space-y-1 text-sm">
               <span className="text-muted-foreground">Post link</span>
               <Input value={d.url} placeholder="https://…" onChange={(ev) => setD({ ...d, url: ev.target.value })} onBlur={() => save()} />
@@ -238,8 +245,8 @@ function EditorBody({ entry: e, siblings, onOpen }: { entry: Entry; siblings: En
 
       {/* Sticky action bar: the next step is always in the same place. */}
       <footer className="flex flex-wrap items-center gap-2 border-t bg-background p-4">
-        {d.status !== "draft" && (
-          <Button variant="ghost" onClick={() => save({ status: "draft" })}>
+        {d.status !== "draft" && d.status !== "backlog" && (
+          <Button variant="ghost" onClick={() => setStatus("draft")}>
             <Undo2 className="size-4" aria-hidden /> Back to review
           </Button>
         )}

@@ -16,7 +16,7 @@ platforms:
   bluesky:
     date: '2026-12-01'
     time: '20:00'
-    status: approved
+    status: draft
     url: ''
     impressions: 0
     reactions: 0
@@ -32,6 +32,7 @@ Angle: product designers and front-end devs choosing how to show a failed save. 
 Pillar: Craft. Format: "Which is better?" A/B image.
 
 ## LinkedIn
+
 Attach: 01-which-is-better.png (single image post)
 
 Your user clicks Save. It fails.

@@ -32,7 +32,8 @@ export type Entry = {
 };
 
 function sectionRange(body: string, p: Platform) {
-  const re = new RegExp(`^## ${HEADING[p]}\\s*$`, "m");
+  // [ \t] not \s: \s would swallow the blank lines after the heading, and every save would add two more.
+  const re = new RegExp(`^## ${HEADING[p]}[ \\t]*$`, "m");
   const m = re.exec(body);
   if (!m) return null;
   const start = m.index + m[0].length;

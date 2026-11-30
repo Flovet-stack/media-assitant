@@ -37,6 +37,14 @@ export async function scheduleIdea(index: number, date: string) {
   revalidatePath("/", "layout");
 }
 
+/** Decision 0007: a posted post becomes a new idea; the original stays untouched. */
+export async function reuseAsIdea(folder: string, title: string) {
+  const line = `[Reuse · ${folder}] ${title}`;
+  const ideas = readIdeas();
+  if (!ideas.includes(line)) writeIdeas([...ideas, line]);
+  revalidatePath("/", "layout");
+}
+
 export async function openPdfInFolder(folder: string, name: string) {
   return revealPdf(folder, name);
 }
