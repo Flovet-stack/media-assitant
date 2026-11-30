@@ -15,10 +15,10 @@ export type BoardFilters = { platform: "all" | Platform; when: When; gfx: boolea
 const rank = (s: Status) => STATUSES.indexOf(s);
 const POSTED_DAYS = 14;
 const EMPTY: Record<Status, string> = {
-  backlog: "Nothing parked",
+  backlog: "Drag a post here to park it without a date",
   draft: "Nothing waiting for review",
-  approved: "Nothing approved",
-  scheduled: "Nothing scheduled",
+  approved: "Approved posts land here",
+  scheduled: "Posts queued in a platform's scheduler",
   posted: `Nothing posted in the last ${POSTED_DAYS} days`,
 };
 
@@ -87,7 +87,7 @@ export function PostsBoard({ entries, filters, onOpen, onSeeAllPosted }: { entri
     const cards = toCards(entries, platform).filter((c) => !filters.gfx || c.gfx);
     const allPosted = cards.filter((c) => c.status === "posted").length;
     return (
-      <div key={key} className="grid min-w-[72rem] grid-cols-5 gap-3">
+      <div key={key} className={cn("grid min-w-[60rem] grid-cols-[repeat(5,minmax(11rem,1fr))] gap-3", scroll && "h-[calc(100dvh-13rem)] min-h-96")}>
         {STATUSES.map((s) => {
           const col = cards
             .filter((c) => c.status === s && inWhen(c) && (s !== "posted" || c.date >= since))
@@ -107,13 +107,13 @@ export function PostsBoard({ entries, filters, onOpen, onSeeAllPosted }: { entri
                 setOver(null);
                 move(cards, ev.dataTransfer.getData("text/plain"), s);
               }}
-              className={cn("flex min-w-0 flex-col rounded-xl border bg-muted/30 transition-colors", over === zone && "border-foreground/30 bg-muted")}
+              className={cn("flex min-h-0 min-w-0 flex-col rounded-xl border bg-muted/30 transition-colors", over === zone && "border-foreground/30 bg-muted")}
             >
               <header className="flex items-center justify-between px-3 pt-2.5 pb-1.5">
                 <StatusLabel status={s} className="text-sm" />
                 <span className="text-xs text-muted-foreground tabular-nums">{col.length}</span>
               </header>
-              <ul className={cn("flex flex-1 flex-col gap-2 p-2 pt-1", scroll && "max-h-[calc(100dvh-17rem)] min-h-40 overflow-y-auto overscroll-contain")}>
+              <ul className={cn("flex flex-1 flex-col gap-2 p-2 pt-1", scroll && "min-h-0 overflow-y-auto overscroll-contain")}>
                 {col.map((c) => (
                   <li key={c.key}>
                     <BoardCard card={c} single={platform !== "all"} dragging={dragKey === c.key} onOpen={onOpen} onDrag={setDragKey} />

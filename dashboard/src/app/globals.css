@@ -134,6 +134,13 @@
   p, li {
     text-wrap: pretty;
   }
+  /* Browser surfaces carry the design too (impeccable craft floor). */
+  ::selection {
+    background: oklch(from var(--foreground) l c h / 0.14);
+  }
+  html {
+    scrollbar-color: var(--border) transparent;
+  }
 }
 /* Keep page width stable when content height changes (no scrollbar jump). */
 html {
