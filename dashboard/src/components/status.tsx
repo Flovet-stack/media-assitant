@@ -1,10 +1,11 @@
-import { CalendarClock, CircleCheck, CircleDashed, Send } from "lucide-react";
+import { CalendarClock, Inbox, CircleCheck, CircleDashed, Send } from "lucide-react";
 import type { Platform, Status } from "@/lib/posts";
 import { PLATFORM_LABEL, STATUS_LABEL } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-const ICON = { draft: CircleDashed, approved: CircleCheck, scheduled: CalendarClock, posted: Send } as const;
+const ICON = { backlog: Inbox, draft: CircleDashed, approved: CircleCheck, scheduled: CalendarClock, posted: Send } as const;
 const TONE: Record<Status, string> = {
+  backlog: "text-muted-foreground",
   draft: "text-amber-700 dark:text-amber-400",
   approved: "text-emerald-700 dark:text-emerald-400",
   scheduled: "text-sky-700 dark:text-sky-400",

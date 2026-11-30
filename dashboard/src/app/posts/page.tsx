@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { readEntries } from "@/lib/posts";
-import { PostsTable } from "@/components/posts-table";
+import { PostsView } from "@/components/posts-view";
 
 async function Content() {
   await connection();
-  return <PostsTable entries={readEntries()} />;
+  return <PostsView entries={readEntries()} />;
 }
 
 export default function Page() {

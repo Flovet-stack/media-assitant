@@ -22,7 +22,7 @@ export function CalendarView({ entries }: { entries: Entry[] }) {
   const today = iso(new Date());
 
   const byDay = new Map<string, Entry[]>();
-  for (const e of entries) byDay.set(e.date, [...(byDay.get(e.date) ?? []), e]);
+  for (const e of entries) if (e.date && !e.skip) byDay.set(e.date, [...(byDay.get(e.date) ?? []), e]);
 
   const weekStart = startOfWeek(anchor);
   const monthStart = new Date(anchor.getFullYear(), anchor.getMonth(), 1);

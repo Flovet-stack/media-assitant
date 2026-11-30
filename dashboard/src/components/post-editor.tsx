@@ -1,10 +1,10 @@
 "use client";
 import { useState, useTransition } from "react";
-import { CalendarDays, Check, Copy, FolderOpen, Images, Link2Off, ListChecks, Paperclip, Undo2 } from "lucide-react";
+import { CalendarDays, Check, ChevronDown, Copy, FolderOpen, Images, Link2Off, ListChecks, Paperclip, Undo2 } from "lucide-react";
 import type { Entry, Status } from "@/lib/posts";
-import { openPdfInFolder, savePost } from "@/app/actions";
-import { charCount, extraSections, joinPost, postBody, splitPost, fmt, fromIso, iso, LIMIT, PLATFORM_LABEL, PLATFORM_ORDER } from "@/lib/ui";
-import { PlatformIcon, StatusIcon, StatusLabel } from "@/components/status";
+import { openPdfInFolder, savePost, savePosts } from "@/app/actions";
+import { charCount, extraSections, joinPost, postBody, splitPost, fmt, fromIso, iso, LIMIT, PLATFORM_LABEL, PLATFORM_ORDER, STATUS_LABEL, STATUSES } from "@/lib/ui";
+import { PlatformIcon, StatusIcon } from "@/components/status";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
 const NEXT: Record<Status, { to: Status; label: string } | null> = {
+  backlog: null, // picking a date moves it to review
   draft: { to: "approved", label: "Approve" },
   approved: { to: "scheduled", label: "Mark as scheduled" },
   scheduled: { to: "posted", label: "Mark as posted" },
@@ -37,11 +38,19 @@ function EditorBody({ entry: e, siblings, onOpen }: { entry: Entry; siblings: En
   const [pending, start] = useTransition();
   const [copied, setCopied] = useState(false);
   const [dateOpen, setDateOpen] = useState(false);
+  // A status that needs a date waits here until one is picked.
+  const [waiting, setWaiting] = useState<Status | null>(null);
 
   const save = (patch: Partial<Entry> = {}) => {
     const n = { ...d, ...patch };
     setD(n);
-    start(() => savePost(e.id, { text: n.text, date: n.date, time: n.time, status: n.status, url: n.url, impressions: n.impressions, reactions: n.reactions, comments: n.comments }));
+    start(() => savePost(e.id, { text: n.text, date: n.date, time: n.time, status: n.status, skip: n.skip, url: n.url, impressions: n.impressions, reactions: n.reactions, comments: n.comments }));
+  };
+  const setStatus = (s: Status) => {
+    if (!d.date && s !== "backlog" && s !== "posted") {
+      setWaiting(s);
+      setDateOpen(true);
+    } else save(s === "backlog" ? { status: s, date: "" } : { status: s });
   };
   const copy = () => {
     navigator.clipboard.writeText(postBody(d.text)); // without the notes for you
@@ -88,28 +97,60 @@ function EditorBody({ entry: e, siblings, onOpen }: { entry: Entry; siblings: En
 
       <div className="flex-1 space-y-6 overflow-y-auto overscroll-contain p-5">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-          <StatusLabel status={d.status} />
-          <Popover open={dateOpen} onOpenChange={setDateOpen}>
+          <label className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+            Status
+            <span className="relative inline-flex items-center">
+              <span className="pointer-events-none absolute left-2"><StatusIcon status={d.status} /></span>
+              <select
+                value={d.status}
+                onChange={(ev) => setStatus(ev.target.value as Status)}
+                className="h-7 appearance-none rounded-md border bg-background pr-7 pl-7 text-sm font-medium text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              >
+                {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2 size-3.5 text-muted-foreground" aria-hidden />
+            </span>
+          </label>
+          <Popover open={dateOpen} onOpenChange={(o) => { setDateOpen(o); if (!o) setWaiting(null); }}>
             <PopoverTrigger render={<Button variant="outline" size="sm" />}>
               <CalendarDays className="size-4" aria-hidden />
-              {fmt(fromIso(d.date), { weekday: "short", day: "numeric", month: "short", year: "numeric" })}
+              {d.date ? fmt(fromIso(d.date), { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "No date"}
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="start">
+              {waiting && <p className="border-b px-3 py-2 text-xs text-muted-foreground">Pick a date to move it to {STATUS_LABEL[waiting]}.</p>}
               <Calendar
                 mode="single"
                 weekStartsOn={1}
-                selected={fromIso(d.date)}
-                defaultMonth={fromIso(d.date)}
+                selected={d.date ? fromIso(d.date) : undefined}
+                defaultMonth={d.date ? fromIso(d.date) : new Date()}
                 onSelect={(day) => {
-                  if (day) save({ date: iso(day) });
+                  if (day) save({ date: iso(day), status: waiting ?? (d.status === "backlog" ? "draft" : d.status) });
+                  setWaiting(null);
                   setDateOpen(false);
                 }}
               />
+              {d.date && !waiting && (
+                <div className="flex flex-col gap-1 border-t p-2">
+                  <Button variant="ghost" size="sm" className="justify-start" onClick={() => { save({ date: "", status: d.status === "posted" ? "posted" : "backlog" }); setDateOpen(false); }}>
+                    Remove date
+                  </Button>
+                  {siblings.length > 1 && (
+                    <Button variant="ghost" size="sm" className="justify-start" onClick={() => { start(() => savePosts(siblings.filter((s) => s.status !== "posted").map((s) => s.id), { date: "" })); setDateOpen(false); }}>
+                      Remove date from all platforms
+                    </Button>
+                  )}
+                  <p className="px-2 pt-1 text-xs text-muted-foreground">It moves to Backlog. Pick a date again any time.</p>
+                </div>
+              )}
             </PopoverContent>
           </Popover>
           <label className="inline-flex items-center gap-2 text-sm text-muted-foreground">
             Time
             <Input type="time" step={900} className="h-7 w-28 tabular-nums" value={d.time} onChange={(ev) => setD({ ...d, time: ev.target.value })} onBlur={() => d.time !== e.time && save()} aria-label="Posting time (your local time)" />
+          </label>
+          <label className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+            <input type="checkbox" checked={d.skip} onChange={(ev) => save({ skip: ev.target.checked })} className="size-4 accent-foreground" />
+            Skip this platform
           </label>
           {pending && <span className="text-xs text-muted-foreground">Saving…</span>}
         </div>

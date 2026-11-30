@@ -5,23 +5,21 @@ import type { Entry, Status } from "@/lib/posts";
 import { fmt, fmtTime, fromIso, PLATFORM_ORDER } from "@/lib/ui";
 import { BestTimes } from "@/components/best-times";
 import { PlatformLabel, StatusLabel } from "@/components/status";
-import { PostEditor } from "@/components/post-editor";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 
 type Sort = "date" | "impressions" | "reactions" | "comments";
 const FILTERS: { value: "all" | Status; label: string }[] = [
   { value: "all", label: "All" },
+  { value: "backlog", label: "Backlog" },
   { value: "draft", label: "To review" },
   { value: "approved", label: "Approved" },
   { value: "scheduled", label: "Scheduled" },
   { value: "posted", label: "Posted" },
 ];
 
-export function PostsTable({ entries }: { entries: Entry[] }) {
-  const [filter, setFilter] = useState<"all" | Status>("all");
+export function PostsTable({ entries, filter, onFilter, onOpen }: { entries: Entry[]; filter: "all" | Status; onFilter: (f: "all" | Status) => void; onOpen: (id: string) => void }) {
   const [sort, setSort] = useState<Sort>("date");
-  const [openId, setOpenId] = useState<string | null>(null);
 
   const count = (f: "all" | Status) => (f === "all" ? entries.length : entries.filter((e) => e.status === f).length);
   const list = entries
@@ -40,12 +38,8 @@ export function PostsTable({ entries }: { entries: Entry[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">Posts</h1>
-          <p className="text-sm text-muted-foreground">Every post on every platform. Sort by a number to find what worked.</p>
-        </div>
-        <ToggleGroup variant="outline" size="sm" spacing={0} value={[filter]} onValueChange={(v) => v[0] && setFilter(v[0] as typeof filter)} aria-label="Filter by status">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <ToggleGroup variant="outline" size="sm" spacing={0} value={[filter]} onValueChange={(v) => v[0] && onFilter(v[0] as typeof filter)} aria-label="Filter by status">
           {FILTERS.map((f) => (
             <ToggleGroupItem key={f.value} value={f.value} className="gap-1.5 px-3">
               {f.label}
@@ -53,7 +47,7 @@ export function PostsTable({ entries }: { entries: Entry[] }) {
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-      </header>
+      </div>
 
       <BestTimes entries={entries} />
 
@@ -74,10 +68,10 @@ export function PostsTable({ entries }: { entries: Entry[] }) {
           <tbody>
             {list.map((e) => (
               <tr key={e.id} className="border-b last:border-0 hover:bg-muted/40">
-                <td className="px-3 py-2.5 whitespace-nowrap text-muted-foreground tabular-nums">{fmt(fromIso(e.date), { weekday: "short", day: "numeric", month: "short" })}</td>
+                <td className="px-3 py-2.5 whitespace-nowrap text-muted-foreground tabular-nums">{e.date ? fmt(fromIso(e.date), { weekday: "short", day: "numeric", month: "short", year: e.date.slice(0, 4) === String(new Date().getFullYear()) ? undefined : "numeric" }) : "No date"}</td>
                 <td className="px-3 py-2.5 whitespace-nowrap text-muted-foreground tabular-nums">{e.time ? fmtTime(e.time) : "–"}</td>
                 <td className="max-w-80 px-3 py-2.5 xl:max-w-xl">
-                  <button onClick={() => setOpenId(e.id)} className="truncate text-left font-medium hover:underline">{e.title}</button>
+                  <button onClick={() => onOpen(e.id)} className="truncate text-left font-medium hover:underline">{e.title}</button>
                 </td>
                 <td className="px-3 py-2.5 whitespace-nowrap"><PlatformLabel platform={e.platform} /></td>
                 <td className="px-3 py-2.5 whitespace-nowrap"><StatusLabel status={e.status} /></td>
@@ -94,7 +88,6 @@ export function PostsTable({ entries }: { entries: Entry[] }) {
       </div>
       <p className="text-xs text-muted-foreground">Numbers and times are set in the post panel. Times are your local time (WAT).</p>
 
-      <PostEditor entries={entries} openId={openId} onOpen={setOpenId} />
     </div>
   );
 }

@@ -8,6 +8,15 @@ export async function savePost(id: string, u: Update) {
   revalidatePath("/", "layout");
 }
 
+/** Several platforms at once (board drag): same update for each id. */
+export async function savePosts(ids: string[], u: Update) {
+  for (const id of ids) {
+    const [folder, platform] = id.split(":");
+    updateEntry(folder, platform as Platform, u);
+  }
+  revalidatePath("/", "layout");
+}
+
 export async function addIdea(text: string) {
   if (!text.trim()) return;
   writeIdeas([...readIdeas(), text.trim()]);

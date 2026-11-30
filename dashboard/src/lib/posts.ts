@@ -11,16 +11,17 @@ export const PLATFORMS = ["linkedin", "x", "bluesky", "threads"] as const;
 export type Platform = (typeof PLATFORMS)[number];
 export const LABEL: Record<Platform, string> = { linkedin: "LinkedIn", x: "X", bluesky: "Bluesky", threads: "Threads" };
 const HEADING: Record<Platform, string> = { linkedin: "LinkedIn", x: "X", bluesky: "Bluesky", threads: "Threads" };
-export type Status = "draft" | "approved" | "scheduled" | "posted";
+export type Status = "backlog" | "draft" | "approved" | "scheduled" | "posted";
 
 export type Entry = {
   id: string; // folder:platform
   folder: string;
   title: string;
   platform: Platform;
-  date: string;
+  date: string; // "" = no date (backlog)
   time: string; // "HH:MM" in Flovet's local time (WAT), "" if not set
   status: Status;
+  skip: boolean; // Flovet won't post this platform
   url: string;
   impressions: number;
   reactions: number;
@@ -42,6 +43,7 @@ function sectionRange(body: string, p: Platform) {
 
 function toDate(v: unknown, fallback: string) {
   if (v instanceof Date) return v.toISOString().slice(0, 10);
+  if (v === "") return ""; // deliberately no date
   return typeof v === "string" && v ? v : fallback;
 }
 
@@ -51,7 +53,7 @@ export function readEntries(): Entry[] {
   for (const folder of fs.readdirSync(POSTS)) {
     const file = path.join(POSTS, folder, "social.md");
     if (!fs.existsSync(file)) continue;
-    const { data, content } = matter(fs.readFileSync(file, "utf8"));
+    const { data, content } = matter(fs.readFileSync(file, "utf8"), {}); // {} turns off gray-matter's cache, which shares (and leaks) mutated data objects
     const folderDate = folder.slice(0, 10);
     const imgDir = path.join(OUT, folder);
     const built = fs.existsSync(imgDir) ? fs.readdirSync(imgDir) : [];
@@ -69,6 +71,7 @@ export function readEntries(): Entry[] {
         date: toDate(meta.date, folderDate),
         time: typeof meta.time === "string" ? meta.time : "",
         status: meta.status ?? "draft",
+        skip: meta.skip === true,
         url: meta.url ?? "",
         impressions: Number(meta.impressions ?? 0),
         reactions: Number(meta.reactions ?? 0),
@@ -79,20 +82,36 @@ export function readEntries(): Entry[] {
       });
     }
   }
-  return out.sort((a, b) => a.date.localeCompare(b.date) || (a.time || "99").localeCompare(b.time || "99"));
+  return out.sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || (a.time || "99").localeCompare(b.time || "99"));
 }
 
-export type Update = Partial<Pick<Entry, "date" | "time" | "status" | "url" | "impressions" | "reactions" | "comments" | "text">>;
+export type Update = Partial<Pick<Entry, "date" | "time" | "status" | "skip" | "url" | "impressions" | "reactions" | "comments" | "text">>;
+
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+/** Backlog means "no date" (decision 0007): keep the two in step. */
+function applyRules(cur: Record<string, unknown>, u: Update): Update {
+  const r = { ...u };
+  const status = (r.status ?? cur.status ?? "draft") as Status;
+  if (r.status === "backlog") r.date = "";
+  else if (r.date === "" && status !== "posted") r.status = "backlog";
+  else if (r.date && status === "backlog") r.status = "draft";
+  if (status === "posted" && !(r.date ?? cur.date)) r.date = today();
+  return r;
+}
 
 export function updateEntry(folder: string, p: Platform, u: Update) {
   if (!/^[\w-]+$/.test(folder) || !PLATFORMS.includes(p)) throw new Error("Bad post id");
   const file = path.join(POSTS, folder, "social.md");
-  const parsed = matter(fs.readFileSync(file, "utf8"));
+  const parsed = matter(fs.readFileSync(file, "utf8"), {}); // {} turns off gray-matter's cache, which shares (and leaks) mutated data objects
   const data = parsed.data as { platforms?: Record<string, Record<string, unknown>> };
   let content = parsed.content;
   data.platforms ??= {};
-  const { text, ...meta } = u;
+  const { text, ...meta } = applyRules(data.platforms[p] ?? {}, u);
   data.platforms[p] = { ...(data.platforms[p] ?? {}), ...meta };
+  if (meta.skip === false) delete data.platforms[p].skip;
   for (const m of Object.values(data.platforms)) if (m.date instanceof Date) m.date = m.date.toISOString().slice(0, 10);
   if (text !== undefined) {
     const r = sectionRange(content, p);

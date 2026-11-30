@@ -5,7 +5,9 @@ export const PLATFORM_ORDER: Platform[] = ["linkedin", "x", "bluesky", "threads"
 export const PLATFORM_LABEL: Record<Platform, string> = { linkedin: "LinkedIn", x: "X", bluesky: "Bluesky", threads: "Threads" };
 // Post text limits in characters: LinkedIn 3,000 · X 280 (non-Premium) · Bluesky 300 · Threads 500.
 export const LIMIT: Record<Platform, number> = { linkedin: 3000, x: 280, bluesky: 300, threads: 500 };
-export const STATUS_LABEL: Record<Status, string> = { draft: "To review", approved: "Approved", scheduled: "Scheduled", posted: "Posted" };
+/** Least ready first. */
+export const STATUSES: Status[] = ["backlog", "draft", "approved", "scheduled", "posted"];
+export const STATUS_LABEL: Record<Status, string> = { backlog: "Backlog", draft: "To review", approved: "Approved", scheduled: "Scheduled", posted: "Posted" };
 
 // Count only what gets pasted: drop note lines ("Attach:", "No links…") and "###" sub-sections.
 export const postBody = (t: string) =>

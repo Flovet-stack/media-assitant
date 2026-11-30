@@ -10,9 +10,9 @@ platforms:
     reactions: 0
     comments: 0
   x:
-    date: '2026-11-30'
+    date: ''
     time: '15:30'
-    status: draft
+    status: backlog
   bluesky:
     date: '2026-11-30'
     time: '20:00'
